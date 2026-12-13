@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head><script>parent.postMessage({type:'gryphon:document'},'*')</script><script src="gryphon-runtime.js" onerror="parent.postMessage({type:'gryphon:bridge-error'},'*')"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Neon Lounge — пространство для общения сообщества.">
+  <title>Neon Lounge — чат сообщества</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Neon Lounge — главная"><span class="brand-mark">N<span>✦</span></span><span>NEON<span class="brand-light">LOUNGE</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span><span id="onlineCount">сцена сообщества</span><button class="profile-chip" id="profileButton" type="button"><span class="avatar tiny" id="topAvatar">?</span><span id="topName">Создать профиль</span></button></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-title">ТВОЁ ПРОСТРАНСТВО <span>01</span></div>
+      <button class="nav-item selected" data-room="lounge" type="button"><span class="nav-icon">◈</span><span><b>Общий зал</b><small>общение без границ</small></span><i class="unread"></i></button>
+      <button class="nav-item" data-room="flavor" type="button"><span class="nav-icon pink">✳</span><span><b>Вкусы и находки</b><small>обсуждаем новинки</small></span></button>
+      <button class="nav-item" data-room="gear" type="button"><span class="nav-icon blue">⌁</span><span><b>Гаджеты</b><small>техника и советы</small></span></button>
+      <div class="sidebar-card"><div class="pulse-art"><span class="vape-device"></span><span class="smoke smoke-a"></span><span class="smoke smoke-b"></span><span class="spark">✦</span></div><span class="eyebrow">NEON AFTER HOURS</span><p>Место, где встречаются люди и идеи.</p><span class="side-note">Будь уважительным. Будь собой.</span></div>
+      <div class="sidebar-bottom"><span class="mini-ring">◎</span><span>Сообщество • v1.0</span><button id="aboutButton" type="button" aria-label="О проекте">?</button></div>
+    </aside>
+    <section class="chat-panel" aria-label="Чат сообщества">
+      <div class="chat-head"><div><div class="breadcrumb">СООБЩЕСТВО <span>/</span> LIVE ROOM</div><h1 id="roomTitle">Общий зал <span class="live-pill"><i></i> LIVE</span></h1><p id="roomDescription">Знакомься, делись мыслями и оставайся на связи.</p></div><button class="icon-button" id="rulesButton" type="button" aria-label="Правила чата">☰</button></div>
+      <div class="notice"><span>✦</span><span><b>Добро пожаловать в Neon Lounge.</b> Создай профиль, чтобы участвовать в беседе.</span><button id="noticeClose" type="button" aria-label="Скрыть">×</button></div>
+      <div class="messages" id="messages" aria-live="polite" aria-label="Сообщения"></div>
+      <div class="composer-wrap"><div class="typing" id="statusText">Твоя очередь зажечь разговор</div><div class="composer"><button class="attach-button" id="emojiButton" type="button" aria-label="Добавить символ">✦</button><label class="sr-only" for="messageInput">Сообщение</label><input id="messageInput" maxlength="500" placeholder="Напиши что-нибудь хорошее…" autocomplete="off"><span class="char-count" id="charCount">0/500</span><button class="send-button" id="sendButton" type="button"><span>Отправить</span><b>↗</b></button></div><div class="composer-foot"><span>Пожалуйста, сохраняй дружелюбный тон</span><span><kbd>Enter</kbd> отправить</span></div></div>
+    </section>
+    <aside class="right-rail"><div class="rail-heading"><span>СЕЙЧАС В ЗАЛЕ</span><span class="live-dot"></span></div><div class="people-count"><strong id="messageCount">00</strong><span>сообщений<br>в этой комнате</span></div><div class="rail-divider"></div><div class="rail-label">О НАШЕМ ПРОСТРАНСТВЕ</div><div class="about-card"><div class="about-icon">✧</div><h3>Свои люди.<br><em>Один вайб.</em></h3><p>Общайся, находи единомышленников и делись тем, что тебя вдохновляет.</p><div class="tag-row"><span>#community</span><span>#goodvibes</span></div></div><div class="rail-footer"><span class="secure-icon">◉</span><span>Не публикуй личные данные.<br>Будь внимателен к приватности.</span></div></aside>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button><div class="modal-mark">✧</div><h2 id="modalTitle">Твой профиль</h2><p id="modalCopy">Выбери имя — и присоединяйся к разговору.</p><label for="nameInput">ИМЯ В ЧАТЕ</label><input id="nameInput" maxlength="24" placeholder="Например, NeonFox" autocomplete="nickname"><div class="modal-error" id="modalError" role="status"></div><button class="primary-button" id="saveProfile" type="button">Войти в Neon Lounge <span>↗</span></button><small>Не используй настоящее имя, телефон или другие личные данные.</small></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
